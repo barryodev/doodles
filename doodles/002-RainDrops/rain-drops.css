@@ -1,0 +1,25 @@
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+  margin: 0;
+  background: #c3ccd3;
+}
+
+/* An overcast winter sky: soft cloud banks over grey that pales towards the horizon. */
+#window {
+  overflow: hidden;
+  min-height: 0;
+  background:
+    radial-gradient(ellipse 70% 22% at 20% 12%, rgb(139 151 163 / 0.55), transparent),
+    radial-gradient(ellipse 60% 18% at 85% 22%, rgb(146 158 169 / 0.5), transparent),
+    radial-gradient(ellipse 80% 14% at 55% 38%, rgb(236 239 241 / 0.6), transparent),
+    radial-gradient(ellipse 65% 12% at 10% 50%, rgb(160 171 181 / 0.35), transparent),
+    linear-gradient(#a3afba, #c3ccd3 45%, #e3e7e9 75%, #d3dadf);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
