@@ -1,0 +1,17 @@
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+  margin: 0;
+  background: white;
+}
+
+#paper {
+  /* The canvas can be larger than the window, so the extra is hidden. */
+  overflow: hidden;
+  min-height: 0;
+}
+
+canvas {
+  display: block;
+}
