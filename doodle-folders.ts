@@ -6,7 +6,7 @@ export const DOODLES_ROOT = join(import.meta.dirname, "doodles");
 /**
  * Finds every doodle, which is any folder in doodles/ with its own index.html.
  *
- * Returns the folder names, such as "shape-drift". Each one is also the
+ * Returns the folder names, such as "001-ShapeDrift". Each one is also the
  * doodle's address on the site.
  */
 export function findDoodleFolders(): string[] {

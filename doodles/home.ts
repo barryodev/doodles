@@ -1,12 +1,12 @@
-import { sortNewestFirst, type Doodle } from "./doodle-list";
+import { fetchDoodles, sortNewestFirst, type Doodle } from "./doodle-list";
 
 const list = document.querySelector<HTMLUListElement>("#doodle-list")!;
 const message = document.querySelector<HTMLParagraphElement>("#list-message")!;
 
 function createListItem(doodle: Doodle): HTMLLIElement {
   const link = document.createElement("a");
-  link.href = `/${doodle.folder}/`;
-  link.textContent = doodle.title;
+  link.href = `/${doodle.name}/`;
+  link.textContent = doodle.name;
 
   const date = document.createElement("time");
   date.dateTime = doodle.madeOn;
@@ -21,12 +21,7 @@ function createListItem(doodle: Doodle): HTMLLIElement {
 }
 
 async function showDoodles(): Promise<void> {
-  const response = await fetch("/doodles.json");
-  if (!response.ok) {
-    throw new Error(`doodles.json answered with status ${response.status}`);
-  }
-
-  const doodles: Doodle[] = await response.json();
+  const doodles = await fetchDoodles();
   if (doodles.length === 0) {
     message.textContent = "The first doodle is on its way.";
   }
