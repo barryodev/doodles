@@ -65,6 +65,8 @@ const TOO_CROWDED = 6;
 // New strands are added until no spot has this much room.
 const ROOM_FOR_STRAND = 14;
 const STRANDS_PER_GROUP = 3;
+// Good layouts need about 30 tries at most. One that needs more is boxed in, and would waste seconds on hopeless spots.
+const MOST_BRANCH_TRIES = 40;
 
 const SMALLEST_LEAF = 5.6;
 // The leaf on the end of a strand can be smaller, because a small leaf looks better than a bare stub.
@@ -182,7 +184,11 @@ function growStrands(space: OpenSpace, random: Random, panelHeight: number): Str
   const skipped: Point[] = [];
   let group = 1;
   let strandsInGroup = 0;
-  for (let open = lowestOpenSpot(space, skipped); open !== undefined; open = lowestOpenSpot(space, skipped)) {
+  while (skipped.length < MOST_BRANCH_TRIES) {
+    const open = lowestOpenSpot(space, skipped);
+    if (open === undefined) {
+      break;
+    }
     const nearest = nearestOnStrands(strands, open.at);
     const parent = strands[nearest.strandNumber]!;
     // Leave the parent a little below the open spot, so that the branch grows upwards.

@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { isInside, lengthOf, smoothLine, walkAlong, type Point } from "../doodles/005-Ivy/curves";
 import { turnBetween } from "../doodles/005-Ivy/ivy";
 import { CHOSEN_LOOK } from "../doodles/005-Ivy/look";
@@ -98,11 +98,12 @@ test("the same animal never comes twice in a row", () => {
   }
 });
 
-test.each([DESKTOP_HEIGHT, PHONE_HEIGHT])("ivy covers a panel %d high, without bald patches", (panelHeight) => {
-  for (let seed = 0; seed < 10; seed += 1) {
+// Each seed is its own test, because a slow build machine can't make them all within one test's time limit.
+describe.each([DESKTOP_HEIGHT, PHONE_HEIGHT])("a panel %d high", (panelHeight) => {
+  test.each([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])("is covered in ivy without bald patches, with seed %d", (seed) => {
     const { ivy } = createPattern(seed, panelHeight, null);
     expect(ivy.barestRoom).toBeLessThan(21);
-  }
+  });
 });
 
 test("every branch grows from a strand in an earlier group", () => {
