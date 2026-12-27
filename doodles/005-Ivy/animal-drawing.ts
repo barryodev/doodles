@@ -54,10 +54,28 @@ function flowerPath(): Path2D {
   return flower;
 }
 
+/** A small pointed leaf centred on [0, 0], leaning to the right, with a vein up from its stem. An ivy leaf is too fussy at this size. */
+function leafPath(): Path2D {
+  const upright = new Path2D();
+  upright.moveTo(0, 4.5);
+  upright.quadraticCurveTo(-6, 0, 0, -5);
+  upright.quadraticCurveTo(6, 0, 0, 4.5);
+  upright.moveTo(0, 6.5);
+  upright.lineTo(0, -1.5);
+
+  const leaning = new Path2D();
+  // Leaning further would line the leaves up with their diagonal neighbours, and join them into chains.
+  leaning.addPath(upright, new DOMMatrix().rotate(12));
+  return leaning;
+}
+
 /** The shape of one marking centred on [0, 0]. */
 function markingPath(marking: Marking): Path2D {
   if (marking === "flowers") {
     return flowerPath();
+  }
+  if (marking === "leaves") {
+    return leafPath();
   }
   const spot = new Path2D();
   spot.ellipse(0, 0, 3.2, 2.3, -0.4, 0, Math.PI * 2);
@@ -173,10 +191,9 @@ export function drawAnimal(
 
   /** Covers what is behind a part, then draws its shading and its outline. */
   const drawPart = (part: ShadedPart): void => {
-    if (lineProgress >= 1) {
-      context.fillStyle = look.olive;
-      context.fill(part.outline.path);
-    }
+    // Cover it even before the outline is finished, or lines behind the part would show and then vanish.
+    context.fillStyle = look.olive;
+    context.fill(part.outline.path);
     if (isShaded) {
       context.save();
       context.clip(part.outline.path);

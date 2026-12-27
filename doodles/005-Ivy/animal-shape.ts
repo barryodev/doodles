@@ -3,8 +3,8 @@ import { isInside, smoothLine, smoothRuns, walkAlong, type Point } from "./curve
 import type { OpenSpace } from "./open-space";
 import { pickOne, randomBetween, type Random } from "./random";
 
-export type Marking = "spots" | "flowers";
-const MARKINGS: Marking[] = ["spots", "flowers"];
+export type Marking = "spots" | "flowers" | "leaves";
+const MARKINGS: Marking[] = ["spots", "flowers", "leaves"];
 const KINDS = Object.keys(ANIMALS) as AnimalKind[];
 
 // The narrowest and widest animal, in panel units. Half a panel is 100 wide.
