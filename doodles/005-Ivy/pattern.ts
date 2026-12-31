@@ -2,7 +2,7 @@ import { blockAnimal, placeAnimal, type PlacedAnimal } from "./animal-shape";
 import type { AnimalKind } from "./animals";
 import { growIvy, type Ivy } from "./ivy";
 import { OpenSpace } from "./open-space";
-import { seededRandom, type Random } from "./random";
+import { seededRandom, type Random } from "../shared/random";
 
 /** Half a panel is this wide, in panel units. The right half mirrors the left. */
 export const HALF_WIDTH = 100;

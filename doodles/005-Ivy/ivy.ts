@@ -1,7 +1,7 @@
 import type { Point } from "./curves";
 import { LEAF_CENTRE, LEAF_RADIUS, LEAF_SHAPES } from "./leaves";
 import { OVERFLOW, type OpenSpace, type Spot } from "./open-space";
-import { randomBetween, type Random } from "./random";
+import { randomBetween, type Random } from "../shared/random";
 
 /**
  * One stem of ivy, in panel units.

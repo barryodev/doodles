@@ -1,7 +1,7 @@
 import { ANIMALS, type AnimalKind, type Extra, type Pose } from "./animals";
 import { isInside, smoothLine, smoothRuns, walkAlong, type Point } from "./curves";
 import type { OpenSpace } from "./open-space";
-import { pickOne, randomBetween, type Random } from "./random";
+import { pickOne, randomBetween, type Random } from "../shared/random";
 
 export type Marking = "spots" | "flowers" | "leaves";
 const MARKINGS: Marking[] = ["spots", "flowers", "leaves"];
