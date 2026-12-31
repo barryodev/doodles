@@ -1,11 +1,11 @@
 import { Scene, Vector3, WebGLRenderer } from "three";
 import { randomBetween, type Random } from "../shared/random";
+import { createSky } from "../shared/sky";
 import { advancePose, createPosedBird, orientationFor, type PosedBird } from "../shared/starling/pose";
 import { Starlings } from "../shared/starling/starlings";
 import { FollowingCamera } from "./camera";
 import { advanceFlight, createFlight, type Flight } from "./flight";
 import type { Look } from "./look";
-import { createSky } from "./sky";
 
 // Low in the sky, as it is at the end of the day.
 const SUN_DIRECTION = new Vector3(0.75, 0.45, 0.35);

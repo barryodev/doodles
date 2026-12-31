@@ -1,18 +1,15 @@
+import { PASTEL_SKY, type SkyColours } from "../shared/sky";
 import type { Plumage } from "../shared/starling/plumage";
 
 /**
  * The settings that decide how the scene looks. Colours are CSS colours.
  *
  * beatsPerSecond: how fast the wings flap. A real starling manages about 13, but that is a blur on a screen.
- * skyTop, skyMiddle, skyGlow, skyBottom: the sky from overhead, through the glow at the horizon, to below it.
+ * The sky colours are explained at SkyColours.
  */
-export interface Look {
+export interface Look extends SkyColours {
   plumage: Plumage;
   beatsPerSecond: number;
-  skyTop: string;
-  skyMiddle: string;
-  skyGlow: string;
-  skyBottom: string;
 }
 
 export const CHOSEN_LOOK: Look = {
@@ -31,8 +28,5 @@ export const CHOSEN_LOOK: Look = {
     skylight: "#8d88b4",
   },
   beatsPerSecond: 3,
-  skyTop: "#6f8fbf",
-  skyMiddle: "#b9c1d9",
-  skyGlow: "#f6d9cf",
-  skyBottom: "#a7a9c4",
+  ...PASTEL_SKY,
 };

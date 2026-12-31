@@ -24,6 +24,7 @@ const VERTEX_CODE = /* glsl */ `
   const float TAIL_ROOT_Z = ${shaderNumber(TAIL_ROOT_Z)};
   const float ARM_LENGTH = WRIST_X - SHOULDER_X;
 
+  uniform float birdScale;
   // The same for the whole bird.
   attribute vec4 placeAndPhase;
   attribute vec4 turn;
@@ -94,7 +95,7 @@ const VERTEX_CODE = /* glsl */ `
     // The body dips as the wings go up, and lifts as they push down.
     corner.y -= 0.007 * flap * sin(phase);
 
-    vec4 fromCamera = modelViewMatrix * vec4(rotate(corner, turn) + placeAndPhase.xyz, 1.0);
+    vec4 fromCamera = modelViewMatrix * vec4(rotate(corner, turn) * birdScale + placeAndPhase.xyz, 1.0);
     viewPlace = fromCamera.xyz;
     featherTint = tint;
     featherGloss = glossAndGreen;
@@ -206,7 +207,7 @@ const FRAGMENT_CODE = /* glsl */ `
 /**
  * Draws many starlings in one go. Add `mesh` to a scene, call `setBird` for every bird each frame, then `finish`.
  *
- * sunDirection points from the birds towards the sun.
+ * sunDirection points from the birds towards the sun. birdScale is how large to draw them, where 1 is life size.
  */
 export class Starlings {
   readonly mesh: Mesh;
@@ -214,7 +215,7 @@ export class Starlings {
   private readonly turns: InstancedBufferAttribute;
   private readonly wingsAndTails: InstancedBufferAttribute;
 
-  constructor(birdCount: number, plumage: Plumage, sunDirection: Vector3) {
+  constructor(birdCount: number, plumage: Plumage, sunDirection: Vector3, birdScale = 1) {
     this.placesAndPhases = new InstancedBufferAttribute(new Float32Array(birdCount * 4), 4);
     this.turns = new InstancedBufferAttribute(new Float32Array(birdCount * 4), 4);
     this.wingsAndTails = new InstancedBufferAttribute(new Float32Array(birdCount * 3), 3);
@@ -233,6 +234,7 @@ export class Starlings {
       fragmentShader: FRAGMENT_CODE,
       side: DoubleSide,
       uniforms: {
+        birdScale: { value: birdScale },
         throatSheen: { value: new Color(plumage.throatSheen) },
         backSheen: { value: new Color(plumage.backSheen) },
         sheenStrength: { value: plumage.sheenStrength },
