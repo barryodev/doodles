@@ -1,0 +1,19 @@
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+  margin: 0;
+  /* The canvas is see-through, so this is the white around the grass and the white it fades to. */
+  background: white;
+}
+
+#window {
+  overflow: hidden;
+  min-height: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
