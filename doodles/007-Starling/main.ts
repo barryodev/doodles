@@ -1,5 +1,5 @@
+import { showFrameRate } from "../shared/frame-rate";
 import { startDrawing } from "./drawing";
-import { showFrameRate } from "./frame-rate";
 import { CHOSEN_LOOK } from "./look";
 
 // Adding ?birds=200 to the address shows a crowd and its frame rate, to test how many birds a phone can draw.

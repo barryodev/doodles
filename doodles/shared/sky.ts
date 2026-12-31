@@ -1,5 +1,20 @@
 import { BackSide, Color, Mesh, ShaderMaterial, SphereGeometry } from "three";
-import type { Look } from "./look";
+
+/** The sky's CSS colours, from overhead, through the glow at the horizon, to below it. */
+export interface SkyColours {
+  skyTop: string;
+  skyMiddle: string;
+  skyGlow: string;
+  skyBottom: string;
+}
+
+/** The soft evening sky behind the starlings. */
+export const PASTEL_SKY: SkyColours = {
+  skyTop: "#6f8fbf",
+  skyMiddle: "#b9c1d9",
+  skyGlow: "#f6d9cf",
+  skyBottom: "#a7a9c4",
+};
 
 const SKY_RADIUS = 200;
 
@@ -29,17 +44,17 @@ const FRAGMENT_CODE = /* glsl */ `
 `;
 
 /** Makes the backdrop, a huge ball seen from inside. Keep it centred on the camera. */
-export function createSky(look: Look): Mesh {
+export function createSky(colours: SkyColours): Mesh {
   const material = new ShaderMaterial({
     vertexShader: VERTEX_CODE,
     fragmentShader: FRAGMENT_CODE,
     side: BackSide,
     depthWrite: false,
     uniforms: {
-      skyTop: { value: new Color(look.skyTop) },
-      skyMiddle: { value: new Color(look.skyMiddle) },
-      skyGlow: { value: new Color(look.skyGlow) },
-      skyBottom: { value: new Color(look.skyBottom) },
+      skyTop: { value: new Color(colours.skyTop) },
+      skyMiddle: { value: new Color(colours.skyMiddle) },
+      skyGlow: { value: new Color(colours.skyGlow) },
+      skyBottom: { value: new Color(colours.skyBottom) },
     },
   });
   const sky = new Mesh(new SphereGeometry(SKY_RADIUS, 32, 24), material);
