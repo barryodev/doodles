@@ -299,6 +299,13 @@ export function directionAt(branch: Branch, share: number): Vector3 {
   return branch.points[before + 1]!.clone().sub(branch.points[before]!).normalize();
 }
 
+/** How far the widest branch gets from the middle of the scene, measured along the ground. */
+export function reachOf(tree: Tree): number {
+  const reaches = tree.branches.flatMap((branch) => branch.points.map((point) => Math.hypot(point.x, point.z)));
+  // Math.max(...reaches) could fail, because there are too many points to pass as arguments.
+  return reaches.reduce((widest, reach) => Math.max(widest, reach), 0);
+}
+
 /** Any direction, all equally likely. Length 1. */
 export function randomDirection(random: Random): Vector3 {
   const height = randomBetween(random, -1, 1);

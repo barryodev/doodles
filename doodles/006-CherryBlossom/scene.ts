@@ -17,9 +17,11 @@ import type { Look } from "./look";
 import { proportionsFor, WIDE_SCREEN } from "./proportions";
 import { createClock } from "./reshape";
 import { momentAt } from "./timeline";
-import { createTree } from "./tree";
+import { createTree, reachOf } from "./tree";
 
 const CAMERA_ANGLE_DEGREES = 30;
+// Room for the flowers that stick out past the tips of the branches, in scene units.
+const BLOSSOM_MARGIN = 0.2;
 // Sharper than this can't be seen, and makes phones work much harder.
 const SHARPEST_PIXEL_RATIO = 2;
 
@@ -30,6 +32,7 @@ export class BlossomScene {
   private readonly camera = new PerspectiveCamera(CAMERA_ANGLE_DEGREES);
   private readonly clock = createClock();
   private proportions = WIDE_SCREEN;
+  private treeReach = 0;
   private plants = new Group();
   private treeGroup = new Group();
 
@@ -70,6 +73,7 @@ export class BlossomScene {
     const { patchRadius } = this.proportions;
     const random = seededRandom(seed);
     const tree = createTree(random, this.look, this.proportions);
+    this.treeReach = reachOf(tree);
     const buds = createBuds(tree, random, this.look);
     const treeParts = [
       createBark(tree, random, this.look, this.clock),
@@ -130,7 +134,10 @@ export class BlossomScene {
   private placeCamera(angle: number): void {
     const { viewWidth, viewHeight, viewMiddle, viewTilt } = this.proportions;
     const halfAngle = (CAMERA_ANGLE_DEGREES / 2) * (Math.PI / 180);
-    const visibleHeight = Math.max(viewHeight, viewWidth / this.camera.aspect);
+    // The camera turns, so the widest branch will point straight sideways at some moment.
+    const treeWidth = 2 * (this.treeReach + BLOSSOM_MARGIN);
+    const visibleWidth = Math.max(viewWidth, treeWidth);
+    const visibleHeight = Math.max(viewHeight, visibleWidth / this.camera.aspect);
     const distance = visibleHeight / 2 / Math.tan(halfAngle);
     const across = Math.cos(viewTilt) * distance;
     const height = viewMiddle + Math.sin(viewTilt) * distance;

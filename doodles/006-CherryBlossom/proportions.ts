@@ -4,7 +4,7 @@
  * heightStretch: makes the trunk longer (above 1) or shorter (below 1).
  * limbStretch: the same for the limbs, compared with the trunk they grow from.
  * patchRadius: from the trunk to where the last blades of grass are.
- * viewWidth, viewHeight: the part of the scene that must fit on screen.
+ * viewWidth, viewHeight: the part of the scene that must fit on screen. An unusually wide tree gets more width.
  * viewMiddle: the height that the camera looks at.
  * viewTilt: how far the camera looks down on the grass, in radians.
  */
@@ -33,9 +33,9 @@ export const TALL_SCREEN: Proportions = {
   heightStretch: 1.3,
   limbStretch: 0.6,
   patchRadius: 3,
-  viewWidth: 6.4,
-  viewHeight: 9.6,
-  viewMiddle: 3,
+  viewWidth: 5.3,
+  viewHeight: 8.4,
+  viewMiddle: 2.75,
   viewTilt: 0.3,
 };
 

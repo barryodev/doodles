@@ -5,7 +5,7 @@ import { grassThickness } from "../doodles/006-CherryBlossom/grass";
 import { CHOSEN_LOOK } from "../doodles/006-CherryBlossom/look";
 import { proportionsFor, TALL_SCREEN, WIDE_SCREEN } from "../doodles/006-CherryBlossom/proportions";
 import { momentAt } from "../doodles/006-CherryBlossom/timeline";
-import { createTree, pointAt, radiusAt, timeReached, type Branch } from "../doodles/006-CherryBlossom/tree";
+import { createTree, pointAt, radiusAt, reachOf, timeReached, type Branch } from "../doodles/006-CherryBlossom/tree";
 import { seededRandom } from "../doodles/shared/random";
 
 const TEST_LOOK = {
@@ -63,6 +63,12 @@ test("the same seed grows the same tree, and another seed a different one", () =
 test("halfway along a branch is its middle point, reached halfway through its growing", () => {
   expect(pointAt(STRAIGHT_BRANCH, 0.5).toArray()).toEqual([0, 1, 0]);
   expect(timeReached(STRAIGHT_BRANCH, 0.5)).toBeCloseTo(0.4);
+});
+
+test("a tree reaches as far as its widest branch, however high that is", () => {
+  const wideBranch = { ...STRAIGHT_BRANCH, points: [new Vector3(0, 1, 0), new Vector3(3, 5, 4)] };
+
+  expect(reachOf({ branches: [STRAIGHT_BRANCH, wideBranch] })).toBe(5);
 });
 
 test("a branch gets thinner towards its tip, but never vanishes", () => {
